@@ -14,6 +14,44 @@
         <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            /* Project photos: three per project, same shape, click to open full size */
+            .project-photos {
+                max-width: 40rem;
+            }
+            .project-photos img {
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                object-fit: cover;
+                border-radius: 0.5rem;
+                transition: transform 0.2s;
+            }
+            .project-photos a:hover img {
+                transform: scale(1.04);
+            }
+            /* PDF preview */
+            .pdf-thumb {
+                position: relative;
+                display: block;
+            }
+            .pdf-badge {
+                position: absolute;
+                left: 0.5rem;
+                bottom: 0.5rem;
+                padding: 0.15rem 0.5rem;
+                border-radius: 0.25rem;
+                background: rgba(3, 32, 68, 0.9);
+                color: #fff;
+                font-size: 0.75rem;
+                font-weight: 800;
+            }
+            .pdf-frame {
+                display: block;
+                width: 100%;
+                height: 80vh;
+                border: 0;
+            }
+        </style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -90,42 +128,63 @@
             <!-- Projects-->
             <section class="resume-section" id="projects">
                 <div class="resume-section-content">
-                   <h2 class="mb-5">Projects</h2>
-                   <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                      <div class="flex-grow-1">
-                         <h3 class="mb-0">SpotiDeck</h3>
-                         <div class="subheading mb-3">ESP32 touchscreen Spotify controller</div>
-                <ul>
-                    <li>Built a touchscreen Spotify controller on an ESP32 display showing the live track and album art</li>
-                    <li>Implemented OAuth 2.0 token refresh on a browserless microcontroller; optimized RAM for JPEG decoding</li>
-                </ul>
-            </div>
-            <div class="flex-shrink-0"><span class="text-primary">Oct 2026</span></div>
-        </div>
-        <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-            <div class="flex-grow-1">
-                <h3 class="mb-0">UTSA Roadrunner Racing</h3>
-                <div class="subheading mb-3">Formula SAE race car 2026, electrical &amp; chassis</div>
-                <ul>
-                    <li>Integrated a Haltech Elite 550 ECU with a Honda CBR600 F4i engine; tuned fuel and ignition maps</li>
-                    <li>Built the wiring harness and shutdown circuit; supported design of the rules-compliant space frame</li>
-                    <li>Represented UTSA at Formula SAE Michigan 2026, competing against 110+ universities</li>
-                </ul>
-            </div>
-            <div class="flex-shrink-0"><span class="text-primary">Aug 2025 – May 2026</span></div>
-        </div>
-        <div class="d-flex flex-column flex-md-row justify-content-between">
-            <div class="flex-grow-1">
-                <h3 class="mb-0">Sustainable Self-Watering Flowerpot</h3>
-                <div class="subheading mb-3">SMART design project, AIS 1243</div>
-                <ul>
-                    <li>Four-person team; created the process diagram and led packaging for a water-reuse pot prototype</li>
-                </ul>
-            </div>
-            <div class="flex-shrink-0"><span class="text-primary">Sep 2025 – Dec 2025</span></div>
-        </div>
-    </div>
-</section>
+                    <h2 class="mb-5">Projects</h2>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">SpotiDeck</h3>
+                            <div class="subheading mb-3">ESP32 touchscreen Spotify controller</div>
+                            <ul>
+                                <li>Built a touchscreen Spotify controller on an ESP32 display showing the live track and album art</li>
+                                <li>Implemented OAuth 2.0 token refresh on a browserless microcontroller; optimized RAM for JPEG decoding</li>
+                            </ul>
+                            <div class="row g-2 project-photos mb-3 mb-md-0">
+                                <div class="col-4"><a href="assets/img/projects/spotideck-1.jpg" target="_blank"><img src="assets/img/projects/spotideck-1.jpg" alt="SpotiDeck, photo 1" loading="lazy" /></a></div>
+                                <div class="col-4"><a href="assets/img/projects/spotideck-2.jpg" target="_blank"><img src="assets/img/projects/spotideck-2.jpg" alt="SpotiDeck, photo 2" loading="lazy" /></a></div>
+                                <div class="col-4"><a href="assets/img/projects/spotideck-3.jpg" target="_blank"><img src="assets/img/projects/spotideck-3.jpg" alt="SpotiDeck, photo 3" loading="lazy" /></a></div>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">Oct 2026</span></div>
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">UTSA Roadrunner Racing</h3>
+                            <div class="subheading mb-3">Formula SAE race car 2026, electrical &amp; chassis</div>
+                            <ul>
+                                <li>Integrated a Haltech Elite 550 ECU with a Honda CBR600 F4i engine; tuned fuel and ignition maps</li>
+                                <li>Built the wiring harness and shutdown circuit; supported design of the rules-compliant space frame</li>
+                                <li>Represented UTSA at Formula SAE Michigan 2026, competing against 110+ universities</li>
+                            </ul>
+                            <div class="row g-2 project-photos mb-3 mb-md-0">
+                                <div class="col-4"><a href="assets/img/projects/roadrunner-racing-1.jpg" target="_blank"><img src="assets/img/projects/roadrunner-racing-1.jpg" alt="UTSA Roadrunner Racing, photo 1" loading="lazy" /></a></div>
+                                <div class="col-4"><a href="assets/img/projects/roadrunner-racing-2.jpg" target="_blank"><img src="assets/img/projects/roadrunner-racing-2.jpg" alt="UTSA Roadrunner Racing, photo 2" loading="lazy" /></a></div>
+                                <div class="col-4"><a href="assets/img/projects/roadrunner-racing-3.jpg" target="_blank"><img src="assets/img/projects/roadrunner-racing-3.jpg" alt="UTSA Roadrunner Racing, photo 3" loading="lazy" /></a></div>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">Aug 2025 – May 2026</span></div>
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-between">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">Sustainable Self-Watering Flowerpot</h3>
+                            <div class="subheading mb-3">SMART design project, AIS 1243</div>
+                            <ul>
+                                <li>Four-person team; created the process diagram and led packaging for a water-reuse pot prototype</li>
+                            </ul>
+                            <div class="row g-2 project-photos mb-3 mb-md-0">
+                                <!-- PDF preview: thumbnail -->
+                                <div class="col-4">
+                                    <a class="pdf-thumb" href="assets/docs/smart-design-plan.pdf" target="_blank" data-pdf-title="SMART Design Plan">
+                                        <img src="assets/img/projects/flowerpot-1.jpg" alt="SMART Design plan for the self-watering flowerpot (PDF)" loading="lazy" style="object-position: top" />
+                                        <span class="pdf-badge"><i class="fas fa-file-pdf"></i> PDF</span>
+                                    </a>
+                                </div>
+                                <div class="col-4"><a href="assets/img/projects/flowerpot-2.jpg" target="_blank"><img src="assets/img/projects/flowerpot-2.jpg" alt="Sustainable Self-Watering Flowerpot, photo 2" loading="lazy" /></a></div>
+                                <div class="col-4"><a href="assets/img/projects/flowerpot-3.jpg" target="_blank"><img src="assets/img/projects/flowerpot-3.jpg" alt="Sustainable Self-Watering Flowerpot, photo 3" loading="lazy" /></a></div>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">Sep 2025 – Dec 2025</span></div>
+                    </div>
+                </div>
+            </section>
 <hr class="m-0" />
             <!-- Education-->
             <section class="resume-section" id="education">
@@ -205,9 +264,42 @@
     </div>
 </section>
         </div>
+        <!-- PDF preview: pop-up window -->
+        <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="pdfModalTitle">Document</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <iframe id="pdfFrame" class="pdf-frame" title="PDF preview"></iframe>
+                    </div>
+                    <div class="modal-footer">
+                        <a id="pdfOpen" class="btn btn-primary" href="#" target="_blank">Open in new tab</a>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
         <script src="js/scripts.js"></script>
+        <!-- PDF preview: opens the pop-up on laptops; phones open the PDF in a new tab -->
+        <script>
+            document.querySelectorAll(".pdf-thumb").forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                    if (window.innerWidth < 768) return;
+                    event.preventDefault();
+                    document.getElementById("pdfModalTitle").textContent = link.dataset.pdfTitle || "Document";
+                    document.getElementById("pdfFrame").src = link.href;
+                    document.getElementById("pdfOpen").href = link.href;
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById("pdfModal")).show();
+                });
+            });
+            document.getElementById("pdfModal").addEventListener("hidden.bs.modal", function () {
+                document.getElementById("pdfFrame").src = "about:blank";
+            });
+        </script>
     </body>
 </html>
