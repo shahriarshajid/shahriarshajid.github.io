@@ -51,6 +51,67 @@
                 height: 80vh;
                 border: 0;
             }
+                        /* Photo viewer: project photos open on top of the page */
+            .photo-viewer {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 60vh;
+                background: #000;
+                border: 0;
+            }
+            .photo-viewer img {
+                max-width: 100%;
+                max-height: 85vh;
+                object-fit: contain;
+            }
+            .photo-btn {
+                position: absolute;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 3rem;
+                height: 3rem;
+                border: 0;
+                border-radius: 50%;
+                background: rgba(0, 0, 0, 0.55);
+                color: #fff;
+                font-size: 1.25rem;
+            }
+            .photo-btn:hover {
+                background: rgba(0, 0, 0, 0.8);
+            }
+            .photo-close {
+                top: 1rem;
+                right: 1rem;
+            }
+            .photo-nav {
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            .photo-prev {
+                left: 1rem;
+            }
+            .photo-next {
+                right: 1rem;
+            }
+            .photo-count {
+                position: absolute;
+                bottom: 1rem;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 0.15rem 0.6rem;
+                border-radius: 1rem;
+                background: rgba(0, 0, 0, 0.55);
+                color: #fff;
+                font-size: 0.9rem;
+            }
+            /* Lets the long email address wrap on small phones instead of widening the page */
+            .subheading a {
+                overflow-wrap: anywhere;
+            }
         </style>
     </head>
     <body id="page-top">
@@ -281,6 +342,18 @@
                 </div>
             </div>
         </div>
+            <!-- Photo viewer: pop-up window -->
+        <div class="modal fade" id="photoModal" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-md-down">
+                <div class="modal-content photo-viewer">
+                    <button type="button" class="photo-btn photo-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-xmark"></i></button>
+                    <button type="button" class="photo-btn photo-nav photo-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+                    <img id="photoModalImg" src="" alt="" />
+                    <button type="button" class="photo-btn photo-nav photo-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+                    <div class="photo-count" id="photoModalCount"></div>
+                </div>
+            </div>
+        </div>    
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
@@ -300,6 +373,56 @@
             document.getElementById("pdfModal").addEventListener("hidden.bs.modal", function () {
                 document.getElementById("pdfFrame").src = "about:blank";
             });
+        </script>
+                <!-- Photo viewer: opens project photos on top of the page, with arrows, arrow keys and swipe -->
+        <script>
+            (function () {
+                var modalEl = document.getElementById("photoModal");
+                var img = document.getElementById("photoModalImg");
+                var count = document.getElementById("photoModalCount");
+                var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                var photos = [];
+                var index = 0;
+
+                function show(i) {
+                    index = (i + photos.length) % photos.length;
+                    img.src = photos[index].href;
+                    img.alt = photos[index].querySelector("img").alt;
+                    count.textContent = (index + 1) + " / " + photos.length;
+                    modalEl.querySelectorAll(".photo-nav").forEach(function (button) {
+                        button.style.display = photos.length > 1 ? "" : "none";
+                    });
+                }
+
+                document.querySelectorAll(".project-photos a:not(.pdf-thumb)").forEach(function (link) {
+                    link.addEventListener("click", function (event) {
+                        event.preventDefault();
+                        photos = Array.from(link.closest(".project-photos").querySelectorAll("a:not(.pdf-thumb)"));
+                        show(photos.indexOf(link));
+                        modal.show();
+                    });
+                });
+
+                modalEl.querySelector(".photo-prev").addEventListener("click", function () { show(index - 1); });
+                modalEl.querySelector(".photo-next").addEventListener("click", function () { show(index + 1); });
+
+                document.addEventListener("keydown", function (event) {
+                    if (!modalEl.classList.contains("show")) return;
+                    if (event.key === "ArrowLeft") show(index - 1);
+                    if (event.key === "ArrowRight") show(index + 1);
+                });
+
+                var startX = null;
+                modalEl.addEventListener("touchstart", function (event) {
+                    startX = event.touches[0].clientX;
+                }, { passive: true });
+                modalEl.addEventListener("touchend", function (event) {
+                    if (startX === null) return;
+                    var dx = event.changedTouches[0].clientX - startX;
+                    if (Math.abs(dx) > 50) show(dx < 0 ? index + 1 : index - 1);
+                    startX = null;
+                });
+            })();
         </script>
     </body>
 </html>
